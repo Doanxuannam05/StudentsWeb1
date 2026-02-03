@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Thêm Sinh viên</title>
+
+    <!-- Google Fonts -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Font Awesome cho icon -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Inter", sans-serif;
+        background-color: #f5f7fa;
+        color: #333;
+        padding: 30px 20px;
+        min-height: 100vh;
+      }
+
+      .container {
+        max-width: 600px;
+        margin: 0 auto;
+      }
+
+      h2 {
+        color: #1a73e8;
+        margin-bottom: 2rem;
+        font-weight: 700;
+        font-size: 1.8rem;
+        text-align: center;
+      }
+
+      .card {
+        background: white;
+        border-radius: 12px;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+        padding: 2.5rem;
+        margin-bottom: 2rem;
+      }
+
+      .form-group {
+        margin-bottom: 1.8rem;
+        position: relative;
+      }
+
+      .form-group label {
+        position: absolute;
+        top: 14px;
+        left: 16px;
+        color: #6b7280;
+        font-size: 1rem;
+        transition: all 0.2s ease;
+        pointer-events: none;
+      }
+
+      .form-group input:focus + label,
+      .form-group input:not(:placeholder-shown) + label {
+        top: -10px;
+        left: 12px;
+        font-size: 0.82rem;
+        color: #1a73e8;
+        background: white;
+        padding: 0 6px;
+      }
+
+      input[type="text"],
+      input[type="number"],
+      input[type="email"] {
+        width: 100%;
+        padding: 14px 16px;
+        border: 1px solid #d1d5db;
+        border-radius: 8px;
+        font-size: 1rem;
+        outline: none;
+        transition: all 0.2s;
+      }
+
+      input:focus {
+        border-color: #1a73e8;
+        box-shadow: 0 0 0 3px rgba(26, 115, 232, 0.15);
+      }
+
+      .error {
+        color: #ef4444;
+        font-size: 0.85rem;
+        margin-top: 6px;
+        display: block;
+      }
+
+      .btn {
+        padding: 14px 28px;
+        border: none;
+        border-radius: 8px;
+        font-size: 1rem;
+        font-weight: 500;
+        cursor: pointer;
+        transition: all 0.2s;
+      }
+
+      .btn-primary {
+        background-color: #1a73e8;
+        color: white;
+      }
+
+      .btn-primary:hover {
+        background-color: #1557b0;
+        transform: translateY(-1px);
+      }
+
+      .btn-secondary {
+        background-color: #6b7280;
+        color: white;
+        text-decoration: none;
+        display: inline-block;
+      }
+
+      .btn-secondary:hover {
+        background-color: #4b5563;
+      }
+
+      .back-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        color: #1a73e8;
+        text-decoration: none;
+        font-weight: 500;
+        margin-top: 1.5rem;
+      }
+
+      .back-link:hover {
+        color: #1557b0;
+        text-decoration: underline;
+      }
+
+      .icon {
+        margin-right: 8px;
+      }
+
+      @media (max-width: 576px) {
+        .card {
+          padding: 1.8rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h2>THÊM SINH VIÊN MỚI</h2>
+
+      <div class="card">
+        <form th:action="@{/students/add}" th:object="${student}" method="post">
+          <!-- Tên -->
+          <div class="form-group">
+            <input
+              type="text"
+              th:field="*{name}"
+              id="name"
+              placeholder=" "
+              required
+            />
+            <label for="name">Họ và tên</label>
+            <span
+              class="error"
+              th:if="${#fields.hasErrors('name')}"
+              th:errors="*{name}"
+            ></span>
+          </div>
+
+          <!-- Tuổi -->
+          <div class="form-group">
+            <input
+              type="number"
+              th:field="*{age}"
+              id="age"
+              placeholder=" "
+              min="16"
+              max="60"
+              required
+            />
+            <label for="age">Tuổi</label>
+            <span
+              class="error"
+              th:if="${#fields.hasErrors('age')}"
+              th:errors="*{age}"
+            ></span>
+          </div>
+
+          <!-- Email -->
+          <div class="form-group">
+            <input
+              type="email"
+              th:field="*{email}"
+              id="email"
+              placeholder=" "
+              required
+            />
+            <label for="email">Email</label>
+            <span
+              class="error"
+              th:if="${#fields.hasErrors('email')}"
+              th:errors="*{email}"
+            ></span>
+          </div>
+
+          <button type="submit" class="btn btn-primary">
+            <i class="fas fa-save icon"></i> Lưu sinh viên
+          </button>
+        </form>
+
+        <a th:href="@{/students}" class="back-link">
+          <i class="fas fa-arrow-left"></i> Quay lại danh sách
+        </a>
+      </div>
+    </div>
+  </body>
+</html>
